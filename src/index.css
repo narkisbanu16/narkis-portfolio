@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #18181b;
+  --color-primary-100: #27272a;
+  --color-primary-200: #3f3f46;
+  --color-primary-300: #52525b;
+  --color-primary-400: #71717a;
+  --color-primary-500: #a1a1aa;
+  --color-primary-600: #d4d4d8;
+  --color-primary-700: #e4e4e7;
+  --color-primary-800: #f4f4f5;
+  --color-primary-900: #ffffff;
+  
+  --color-indigo-950: #ffffff;
+  --color-indigo-900: #f4f4f5;
+  --color-indigo-850: #e4e4e7;
+  --color-purple-600: #ffffff;
+  --color-purple-700: #e4e4e7;
+  --color-purple-500: #d4d4d8;
+  --color-purple-200: #27272a;
+  --color-purple-100: #1f1f23;
+  --color-purple-50: #0f0f12;
+  --color-indigo-50: #18181b;
+  --color-indigo-100: #27272a;
+  
+  --color-luxury-bg: #09090b;
+  --color-luxury-card: rgba(18, 18, 22, 0.65);
+  --color-luxury-border: rgba(255, 255, 255, 0.06);
+  --color-luxury-text: #f4f4f5;
+  --color-luxury-glow: rgba(255, 255, 255, 0.02);
+
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-float-slow: float 8s ease-in-out infinite;
+  --animate-float-medium: float 5s ease-in-out infinite;
+  --animate-pulse-slow: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow: glow-pulse 4s infinite alternate;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(1deg); }
+  }
+  @keyframes glow-pulse {
+    0% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.02), 0 0 20px rgba(255, 255, 255, 0.01); }
+    100% { box-shadow: 0 0 25px rgba(255, 255, 255, 0.1), 0 0 40px rgba(255, 255, 255, 0.05); }
+  }
+}
+
+@utility glass-panel {
+  background: rgba(18, 18, 22, 0.65);
+  backdrop-filter: blur(24px) saturate(120%);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+}
+
+@utility glass-card-hover {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover {
+    transform: translateY(-8px);
+    background: rgba(26, 26, 32, 0.85);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.02);
+  }
+}
+
+@utility glass-nav {
+  background: rgba(10, 10, 12, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@utility gradient-mesh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background-color: #000000;
+  pointer-events: none;
+}
+
+@utility gradient-text-purple {
+  background: linear-gradient(135deg, #ffffff 30%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility gradient-text-accent {
+  background: linear-gradient(135deg, #ffffff 0%, #71717a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html {
+  scroll-behavior: smooth;
+  cursor: none;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.30);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+a, button, [role="button"], input, select, textarea {
+  cursor: none !important;
+}
